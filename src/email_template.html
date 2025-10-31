@@ -1,0 +1,28 @@
+<!-- src/email_template.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{subject}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f9fa; color: #222; margin: 0; padding: 0; }
+        .container { background: #fff; max-width: 500px; margin: 32px auto; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 32px; }
+        .header { font-size: 1.5em; color: #007bff; margin-bottom: 16px; }
+        .footer { font-size: 0.9em; color: #888; margin-top: 32px; }
+        .logo { width: 120px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://i.imgur.com/0y0y0y0.png" alt="TaskFlow" class="logo" />
+        <div class="header">{{subject}}</div>
+        <div class="content">
+            {{body}}
+        </div>
+        <div class="footer">
+            Este es un mensaje automático de TaskFlow.<br>
+            No responda a este correo.
+        </div>
+    </div>
+</body>
+</html>

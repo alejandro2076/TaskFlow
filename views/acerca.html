@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de - TaskManager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #8e44ad;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 2rem;
+        }
+        
+        h3 {
+            color: #9b59b6;
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .mission-vision {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .mission, .vision {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-top: 3px solid #9b59b6;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #9b59b6;
+            margin-bottom: 15px;
+        }
+        
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #9b59b6;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .stat {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: #9b59b6;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            background: #8e44ad;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+        
+        .actions {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #7f8c8d;
+            font-size: 1rem;
+            background: #2c3e50;
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 30px 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .about-content {
+                padding: 25px;
+            }
+            
+            .mission-vision {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .btn {
+                display: block;
+                margin: 15px auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Acerca de TaskManager</h1>
+            <p class="tagline">La solución simple y poderosa para organizar tu vida y aumentar tu productividad</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="about-content">
+            <h2>Nuestra Historia</h2>
+            <p>TaskManager nació en 2025 de una simple necesidad: crear una aplicación de gestión de tareas que fuera realmente intuitiva y eficiente. Frustrados con las aplicaciones existentes que eran demasiado complejas o carecían de funciones esenciales, nuestro equipo se propuso construir la herramienta perfecta para la productividad personal y profesional.</p>
+            
+            <p>Hoy, TaskManager ayuda a organizar sus vidas, cumplir sus objetivos y reducir el estrés mediante una gestión eficiente de sus tareas y proyectos.</p>
+            
+            <div class="mission-vision">
+                <div class="mission">
+                    <h3>🎯 Nuestra Misión</h3>
+                    <p>Simplificar la gestión de tareas y proyectos, permitiendo a las personas y equipos enfocarse en lo que realmente importa, aumentando su productividad y mejorando su calidad de vida.</p>
+                </div>
+                <div class="vision">
+                    <h3>🚀 Nuestra Visión</h3>
+                    <p>Ser la plataforma de gestión de productividad más confiable y accesible a nivel global, reconocida por su simplicidad, potencia y capacidad para transformar la forma en que las personas organizan su trabajo y vida personal.</p>
+                </div>
+            </div>
+            
+            <h2>¿Por Qué Elegir TaskManager?</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <h3>Interfaz Intuitiva</h3>
+                    <p>Diseñada pensando en ti. Navegación simple y flujo de trabajo optimizado para que puedas empezar a ser productivo desde el primer minuto.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Rápido y Ligero</h3>
+                    <p>Carga instantánea y funcionamiento fluido incluso con miles de tareas. Optimizado para no ralentizar tu dispositivo.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Seguro y Privado</h3>
+                    <p>Tus datos están protegidos con encriptación de última generación. Tu privacidad es nuestra prioridad.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Acceso Multiplataforma</h3>
+                    <p>Funciona perfectamente en desktop, tablet y móvil. Tus tareas siempre sincronizadas donde las necesites.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Personalizable</h3>
+                    <p>Adapta la aplicación a tu flujo de trabajo con categorías, etiquetas, prioridades y vistas personalizadas.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Precio Justo</h3>
+                    <p>Funcionalidades premium a un precio accesible. Versión gratuita robusta para usuarios básicos.</p>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Usuarios Activos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Tareas Creadas</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfacción</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">País</div>
+                </div>
+            </div>
+            
+            <h2>Nuestro Equipo</h2>
+            <p>Detrás de TaskManager hay un equipo apasionado de desarrolladores, diseñadores y especialistas en productividad comprometidos con crear la mejor experiencia posible para nuestros usuarios.</p>
+            
+            <div class="team">
+                <div class="team-member">
+                    <div class="member-photo">👨‍💻</div>
+                    <h3>Jorge Ledezma</h3>
+                    <p>Fundador & Desarrollador Principal</p>
+                    <p>+8 años en desarrollo web y aplicaciones de productividad</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-photo">👨‍🎨</div>
+                    <h3>Freimir Rojas</h3>
+                    <p>Diseñadora Fronted</p>
+                    <p>Especialista en experiencia de usuario e interfaces intuitivas</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-photo">👨‍💼</div>
+                    <h3>Alexander Moya</h3>
+                    <p>Jefe de Producto</p>
+                    <p>Encargado de definir la visión y roadmap del producto</p>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h3>¿Tienes preguntas o sugerencias?</h3>
+                <p>Nos encanta escuchar a nuestra comunidad. Tu feedback nos ayuda a mejorar TaskManager continuamente.</p>
+                <p><strong>Email:</strong> hola@taskmanager.com</p>
+                <p><strong>Teléfono:</strong> +58 212 123 45 67</p>
+                <p><strong>Horario:</strong> Lunes a Viernes, 9:00 - 18:00</p>
+            </div>
+            
+            <div class="actions">
+                <a href="../public/register.php" class="btn">Comenzar Ahora</a>
+                <a href="#" class="btn btn-secondary">Contactar</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 TaskManager. Todos los derechos reservados.</p>
+            <p>
+                <a href="terms.html" style="color: #ccc; margin: 0 10px;">Términos de Servicio</a> | 
+                <a href="privacy.html" style="color: #ccc; margin: 0 10px;">Política de Privacidad</a> 
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // Actualizar año actual en el footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentYear = new Date().getFullYear();
+            document.querySelector('footer p').innerHTML = `&copy; ${currentYear} TaskManager. Todos los derechos reservados.`;
+        });
+    </script>
+</body>
+</html>
